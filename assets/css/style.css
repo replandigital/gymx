@@ -40,7 +40,7 @@ em{font-style:normal;color:var(--y)}
 .logo b{font-weight:400;color:var(--y)}
 .logo small{font:700 7.5px/1 "Inter";letter-spacing:2.6px;color:var(--tx2);margin-top:3px}
 .logo.sm{font-size:22px}
-.hd .logo{grid-template-columns:auto auto;align-items:end}.hd .logo small{grid-column:1/-1}
+.logo{display:inline-block}.logo small{display:block}
 .nav{display:flex;gap:26px;margin-inline:auto;font-weight:600;font-size:13.5px;letter-spacing:.8px;text-transform:uppercase}
 .nav a{position:relative;padding:6px 0;color:#d4d4d8}.nav a:hover{color:var(--y)}
 .hd-act{display:flex;align-items:center;gap:10px}
