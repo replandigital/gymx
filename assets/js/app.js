@@ -3,7 +3,7 @@
 const D = window.GX;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const IMG = (id, w = 800) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+const IMG = (id, w = 800) => { const m = innerWidth <= 640; return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${m ? Math.min(w, 800) : Math.min(w, 1600)}&q=${m ? 60 : 75}`; };
 const usd = n => '$' + (Math.round(n * 100) / 100).toFixed(n % 1 ? 2 : 0);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const store = {get(k, d) { try { return JSON.parse(localStorage.getItem('gx_' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('gx_' + k, JSON.stringify(v)); } catch (e) {} }};
